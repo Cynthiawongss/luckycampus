@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lucky Campus · 课程总入口</title>
+  <meta name="description" content="Lucky Campus 课程总入口：学生基础课、基础课教师教案、教师 AI 培训课程。" />
+  <meta property="og:title" content="Lucky Campus · 课程总入口" />
+  <meta property="og:description" content="三扇门廊：学生基础课、基础课教师教案、教师 AI 培训课程。" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-8 16 16)'%3E%3Ccircle cx='10' cy='10' r='5.5' fill='%23ff3ea5'/%3E%3Ccircle cx='22' cy='10' r='5.5' fill='%23ffd21f'/%3E%3Ccircle cx='10' cy='22' r='5.5' fill='%232f6bff'/%3E%3Ccircle cx='22' cy='22' r='5.5' fill='%239be22d'/%3E%3C/g%3E%3C/svg%3E" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; height: 100%; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+      background: #ffffff;
+      color: #1a1a2e;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Unified Level-1 Top Brand Bar */
+    .topbar {
+      height: 54px;
+      padding: 0 clamp(20px, 3vw, 40px);
+      border-bottom: 1px solid #e5e7eb;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #1a1a2e;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-mark {
+      width: 20px;
+      height: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+      transform: rotate(-8deg);
+      flex-shrink: 0;
+    }
+    .brand-mark i { border-radius: 50%; display: block; }
+    .brand-mark i:nth-child(1) { background: #ff3ea5; }
+    .brand-mark i:nth-child(2) { background: #ffd21f; }
+    .brand-mark i:nth-child(3) { background: #2f6bff; }
+    .brand-mark i:nth-child(4) { background: #9be22d; }
+
+    .topbar-hint {
+      font-size: 13px;
+      color: #6b7280;
+      white-space: nowrap;
+    }
+
+    /* Three Doors Gallery */
+    .doors {
+      flex: 1;
+      display: flex;
+      flex-direction: row;
+      min-height: calc(100dvh - 54px);
+    }
+
+    .door {
+      position: relative;
+      flex: 1 1 0%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(32px, 4.5vw, 60px) clamp(26px, 3.6vw, 48px);
+      text-decoration: none;
+      overflow: hidden;
+      transition: flex-grow 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    .door:focus-visible {
+      outline: 3px solid #0071e3;
+      outline-offset: -3px;
+      z-index: 5;
+    }
+
+    .doors:hover .door {
+      flex-grow: 0.85;
+    }
+    .doors .door:hover,
+    .doors .door:focus-visible {
+      flex-grow: 1.55;
+    }
+
+    .door-top,
+    .door-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .door-title {
+      margin: 22px 0 0;
+      font-size: clamp(34px, 3.6vw, 52px);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .door-desc {
+      margin: 16px 0 0;
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 24em;
+    }
+
+    /* =====================================================================
+       DOOR 1 · 学生基础课（多巴胺糖果课堂）
+       ===================================================================== */
+    .door-kids {
+      background: #ffffff;
+      color: #1d1235;
+      border-right: 1px solid #ece8f8;
+    }
+
+    .kids-blob-1 {
+      position: absolute;
+      width: clamp(190px, 22vw, 310px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(255, 210, 31, 0.38);
+      top: -64px;
+      right: -56px;
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kids-blob-2 {
+      position: absolute;
+      width: clamp(110px, 12vw, 170px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: rgba(20, 211, 192, 0.24);
+      left: 24px;
+      bottom: 84px;
+      pointer-events: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .kids-dot {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ff3ea5;
+      right: 40px;
+      bottom: 130px;
+      pointer-events: none;
+      transition: transform 0.45s ease;
+    }
+
+    .door-kids:hover .kids-blob-1 { transform: scale(1.12) translate(-6px, 6px); }
+    .door-kids:hover .kids-blob-2 { transform: translate(10px, -8px); }
+    .door-kids:hover .kids-dot { transform: scale(1.25); }
+
+    .kids-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 62, 165, 0.12);
+      color: #c21875;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .door-kids .door-title {
+      font-weight: 900;
+      color: #1d1235;
+    }
+    .door-kids .door-desc {
+      color: #5b5275;
+    }
+
+    .kids-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #ff3ea5;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 5px 0 #b81970;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .door-kids:hover .kids-cta {
+      transform: translateY(-2px);
+      box-shadow: 0 7px 0 #b81970;
+    }
+
+    /* =====================================================================
+       DOOR 2 · 基础课教师教案（工程师运行手册）
+       ===================================================================== */
+    .door-guide {
+      background-color: #f6f7f9;
+      background-image: radial-gradient(#cfd5df 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: #1a1f29;
+      border-right: 1px solid #e4e7ec;
+    }
+
+    .mono {
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .guide-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #0f9a62;
+    }
+
+    .door-guide .door-title {
+      font-weight: 700;
+      color: #1a1f29;
+    }
+
+    .guide-quote {
+      margin: 18px 0 0;
+      padding: 2px 0 2px 14px;
+      border-left: 3px solid #0f9a62;
+      color: #5f6878;
+      font-size: 15px;
+      line-height: 1.65;
+      max-width: 24em;
+    }
+
+    .guide-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 20px;
+    }
+    .guide-tags span {
+      font-size: 12px;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .gt-mint  { background: #e8f7ef; color: #0f9a62; }
+    .gt-sky   { background: #e9f0fd; color: #2563d9; }
+    .gt-amber { background: #fdf3e1; color: #a86a00; }
+    .gt-coral { background: #fdecea; color: #d23f33; }
+
+    .guide-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .guide-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      background: #0f9a62;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+    .door-guide:hover .guide-cta {
+      transform: translateX(3px);
+      opacity: 0.94;
+    }
+
+    .guide-meta {
+      font-size: 12px;
+      color: #667085;
+    }
+
+    /* =====================================================================
+       DOOR 3 · 教师 AI 培训（Apple 极简深空风）
+       ===================================================================== */
+    .door-training {
+      background: #0a0a0d;
+      color: #f5f5f7;
+    }
+
+    .training-glow {
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 52%;
+      background: radial-gradient(85% 95% at 50% 0%, rgba(0, 113, 227, 0.36) 0%, rgba(142, 92, 247, 0.16) 45%, transparent 80%);
+      opacity: 0.65;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+    }
+    .door-training:hover .training-glow {
+      opacity: 1;
+    }
+
+    .training-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      color: #5ee0df;
+    }
+
+    .door-training .door-title {
+      font-weight: 700;
+      color: #f5f5f7;
+    }
+
+    .training-grad {
+      background: linear-gradient(90deg, #5ee0df 0%, #3b82f6 50%, #c084fc 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .door-training .door-desc {
+      color: #a1a1a6;
+    }
+
+    .training-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      background: #0071e3;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 500;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .door-training:hover .training-cta {
+      background: #0077ed;
+      transform: translateX(3px);
+    }
+
+    /* =====================================================================
+       Responsive: Tablet & Mobile
+       ===================================================================== */
+    @media (max-width: 860px) {
+      .doors {
+        flex-direction: column;
+        min-height: auto;
+      }
+      .door {
+        min-height: 300px;
+        flex: none;
+      }
+      .doors:hover .door,
+      .doors .door:hover,
+      .doors .door:focus-visible {
+        flex-grow: 0;
+      }
+      .door-kids,
+      .door-guide {
+        border-right: 0;
+        border-bottom: 1px solid #e5e7eb;
+      }
+      .door-bottom {
+        margin-top: 32px;
+      }
+      .topbar-hint {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .door, .kids-blob-1, .kids-blob-2, .kids-dot,
+      .kids-cta, .guide-cta, .training-glow, .training-cta {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Lucky Campus 首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Lucky Campus</span>
+      </a>
+      <span class="topbar-hint">选择一扇门进入对应空间</span>
+    </header>
+
+    <main class="doors" aria-label="Lucky Campus 三个入口">
+      <!-- Door 1: 学生基础课 -->
+      <a class="door door-kids" href="https://cynthiawongss.com/luckycampus-basic-course/">
+        <span class="kids-blob-1" aria-hidden="true"></span>
+        <span class="kids-blob-2" aria-hidden="true"></span>
+        <span class="kids-dot" aria-hidden="true"></span>
+
+        <div class="door-top">
+          <span class="kids-badge">01 · 给孩子上课</span>
+          <h1 class="door-title">学生<br />基础课</h1>
+          <p class="door-desc">
+            像贴纸墙一样明快好懂。点开一节课，就能边看图解边做出自己的作品。
+          </p>
+        </div>
+
+        <div class="door-bottom">
+          <span class="kids-cta">打开学生端 <span aria-hidden="true">→</span></span>
+        </div>
+      </a>
+
+      <!-- Door 2: 基础课教师教案 -->
+      <a class="door door-guide" href="https://cynthiawongss.com/luckycampus-teacher-guide/">
+        <div class="door-top">
+          <div class="guide-eyebrow mono">02 // TEACHER GUIDE</div>
+          <h2 class="door-title">基础课<br />教师教案</h2>
+          <p class="guide-quote">
+            教案讲给老师听，课件投给孩子看。每课结构化拆解步骤与话术。
+          </p>
+          <div class="guide-tags mono" aria-hidden="true">
+            <span class="gt-mint">[原理]</span>
+            <span class="gt-sky">[话术]</span>
+            <span class="gt-amber">[注意]</span>
+            <span class="gt-coral">[误区]</span>
+          </div>
+        </div>
+
+        <div class="door-bottom guide-bottom">
+          <span class="guide-cta mono">进入在线备课 <span aria-hidden="true">→</span></span>
+          <span class="guide-meta mono">20 课 · 2×40m</span>
+        </div>
+      </a>
+
+      <!-- Door 3: 教师 AI 培训 -->
+      <a class="door door-training" href="https://cynthiawongss.com/luckycampus-teacher-training/">
+        <span class="training-glow" aria-hidden="true"></span>
+
+        <div class="door-top">
+          <div class="training-eyebrow">03 · 老师自己进修</div>
+          <h2 class="door-title">教师 AI<br /><span class="training-grad">培训课程</span></h2>
+          <p class="door-desc">
+            从备课、出题到评作品，让 AI 真正帮上忙，而老师始终是验收的人。
+          </p>
+        </div>
+
+        <div class="door-bottom">
+          <span class="training-cta">进入培训 <span aria-hidden="true">›</span></span>
+        </div>
+      </a>
+    </main>
+  </div>
+</body>
+</html>
